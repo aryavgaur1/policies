@@ -1,0 +1,22 @@
+name: enforce-instancetype-vpol
+version: 1.0.0
+displayName: Require KubeVirt Instance Type and Preference
+description: >-
+  Require KubeVirt VirtualMachines to specify an instance type and a preference by name.
+install: |-
+  ```shell
+  kubectl apply -f https://raw.githubusercontent.com/kyverno/policies/main/kubevirt-vpol/enforce-instancetype/rbac.yaml
+  kubectl apply -f https://raw.githubusercontent.com/kyverno/policies/main/kubevirt-vpol/enforce-instancetype/enforce-instancetype.yaml
+  ```
+keywords:
+  - kyverno
+  - Kubevirt
+  - ValidatingPolicy
+readme: |
+  Require KubeVirt VirtualMachines to specify an instance type and a preference by name.
+annotations:
+  kyverno/category: "Kubevirt"
+  kyverno/kubernetesVersion: "1.30"
+  kyverno/subject: "VirtualMachine"
+digest: f89ff55f9e4aca2632650884bc87c4527a1d2754cdaca575cbfd420253f31d04
+createdAt: "2026-12-25T16:39:19Z"

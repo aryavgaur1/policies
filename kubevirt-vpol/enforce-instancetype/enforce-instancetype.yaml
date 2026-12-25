@@ -1,0 +1,29 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: enforce-instancetype
+  annotations:
+    policies.kyverno.io/title: Require KubeVirt Instance Type and Preference
+    policies.kyverno.io/category: Kubevirt
+    policies.kyverno.io/subject: VirtualMachine
+    policies.kyverno.io/severity: medium
+    policies.kyverno.io/minversion: 1.19.1
+    kyverno.io/kubernetes-version: "1.30"
+    policies.kyverno.io/description: >-
+      Require KubeVirt VirtualMachines to specify an instance type and a preference by name.
+spec:
+  validationActions: [Deny]
+  evaluation:
+    background:
+      enabled: true
+  matchConstraints:
+    resourceRules:
+    - apiGroups: ["kubevirt.io"]
+      apiVersions: ["v1"]
+      resources: ["virtualmachines"]
+      operations: ["CREATE", "UPDATE"]
+  validations:
+  - expression: >-
+      object.spec.?instancetype.?name.orValue('') != '' &&
+      object.spec.?preference.?name.orValue('') != ''
+    message: "VirtualMachines must use instance types and preferences"

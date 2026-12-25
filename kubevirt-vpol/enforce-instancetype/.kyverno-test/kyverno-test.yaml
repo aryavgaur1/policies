@@ -1,0 +1,21 @@
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: enforce-instancetype
+policies:
+- ../enforce-instancetype.yaml
+resources:
+- resource.yaml
+results:
+- isValidatingPolicy: true
+  kind: VirtualMachine
+  policy: enforce-instancetype
+  resources:
+  - vm-invalid
+  result: fail
+- isValidatingPolicy: true
+  kind: VirtualMachine
+  policy: enforce-instancetype
+  resources:
+  - vm-valid
+  result: pass
