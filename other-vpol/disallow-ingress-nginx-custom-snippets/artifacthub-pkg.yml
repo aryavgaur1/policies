@@ -1,0 +1,20 @@
+name: disallow-ingress-nginx-custom-snippets-vpol
+version: 1.0.0
+displayName: Disallow Ingress NGINX Custom Snippets in ValidatingPolicy
+description: >-
+  Disable allow-snippet-annotations in ConfigMaps and prevent custom snippet annotations on Ingresses.
+install: |-
+  ```shell
+  kubectl apply -f https://raw.githubusercontent.com/kyverno/policies/main/other-vpol/disallow-ingress-nginx-custom-snippets/disallow-ingress-nginx-custom-snippets.yaml
+  ```
+keywords:
+  - kyverno
+  - ValidatingPolicy
+readme: |
+  Disable allow-snippet-annotations in ConfigMaps and prevent custom snippet annotations on Ingresses.
+annotations:
+  kyverno/category: "Security, NGINX Ingress"
+  kyverno/kubernetesVersion: "1.30"
+  kyverno/subject: "ConfigMap, Ingress"
+createdAt: "2026-12-25T14:20:01Z"
+digest: 5e966fc53ba92186521ead32f9d38b601ccf99b4e5a3847b49cd743d1474916a

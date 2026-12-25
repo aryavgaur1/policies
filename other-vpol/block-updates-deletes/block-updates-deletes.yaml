@@ -22,7 +22,15 @@ spec:
   - name: isProtectedService
     expression: "oldObject.metadata.?labels.?protected.orValue('') == 'true'"
   - name: hasClusterAdminRole
-    expression: "request.userInfo.groups.exists(group, group == 'system:masters') || request.userInfo.groups.exists(group, group.contains('cluster-admin'))"
+    expression: >-
+      dyn(resource.List('rbac.authorization.k8s.io/v1', 'clusterrolebindings', '').items)
+        .exists(binding, binding.roleRef.kind == 'ClusterRole' &&
+          binding.roleRef.name == 'cluster-admin' &&
+          binding.?subjects.orValue([]).exists(subject,
+            (subject.kind == 'User' && subject.name == request.userInfo.username) ||
+            (subject.kind == 'Group' && subject.name in request.userInfo.groups) ||
+            (subject.kind == 'ServiceAccount' &&
+              'system:serviceaccount:' + subject.namespace + ':' + subject.name == request.userInfo.username)))
   matchConstraints:
     resourceRules:
     - resources: ["services"]

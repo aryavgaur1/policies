@@ -33,5 +33,5 @@ annotations:
   kyverno/category: "Other"
   kyverno/kubernetesVersion: "1.30"
   kyverno/subject: "Deployment,ReplicaSet,StatefulSet,DaemonSet,Ingress"
-digest: da13ec6456d9875f70b76090a6b76b369a6d27f2b4f79364678c1a201fbcd342
+digest: 35b0b1993e1b6d182332172e292cfb7ce535d7ce0e38219b663d80a449513c0b
 createdAt: "2025-12-12T14:35:08Z"

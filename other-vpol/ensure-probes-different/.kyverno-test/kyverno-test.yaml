@@ -19,3 +19,15 @@ results:
   resources:
   - mydeploy-1
   result: pass
+- isValidatingPolicy: true
+  kind: Deployment
+  policy: validate-probes
+  resources:
+  - mydeploy-no-probes
+  result: fail
+- isValidatingPolicy: true
+  kind: Deployment
+  policy: validate-probes
+  resources:
+  - mydeploy-one-probe
+  result: pass

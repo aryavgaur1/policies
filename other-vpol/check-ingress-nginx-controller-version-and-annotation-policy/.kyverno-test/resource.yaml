@@ -63,3 +63,30 @@ spec:
   containers:
   - name: controller
     image: registry.k8s.io/ingress-nginx/controller:v1.11.2
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: controller-v1-11-10
+spec:
+  containers:
+  - name: controller
+    image: registry.k8s.io/ingress-nginx/controller:v1.11.10
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: controller-v1-11-1
+spec:
+  containers:
+  - name: controller
+    image: registry.k8s.io/ingress-nginx/controller:v1.11.1
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: controller-v1-11-2
+spec:
+  containers:
+  - name: controller
+    image: registry.k8s.io/ingress-nginx/controller:v1.11.2

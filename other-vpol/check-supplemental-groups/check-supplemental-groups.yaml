@@ -1,0 +1,28 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: check-supplemental-groups
+  annotations:
+    policies.kyverno.io/title: Check supplementalGroups
+    policies.kyverno.io/category: PSP Migration
+    policies.kyverno.io/severity: medium
+    policies.kyverno.io/minversion: 1.19.1
+    kyverno.io/kubernetes-version: "1.30"
+    policies.kyverno.io/subject: Pod
+    policies.kyverno.io/description: >-
+      Require supplemental group IDs to be in the inclusive ranges 100-200 or 500-600.
+spec:
+  validationActions: [Audit]
+  evaluation:
+    background:
+      enabled: false
+  matchConstraints:
+    resourceRules:
+    - apiGroups: [""]
+      apiVersions: ["v1"]
+      resources: ["pods"]
+      operations: ["CREATE", "UPDATE"]
+  validations:
+  - expression: >-
+      object.spec.?securityContext.?supplementalGroups.orValue([]).all(group, (group >= 100 && group <= 200) || (group >= 500 && group <= 600))
+    message: "Any supplementalGroup ID must be within the range 100-200 or 500-600."

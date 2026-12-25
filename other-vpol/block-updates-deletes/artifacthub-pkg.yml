@@ -5,6 +5,7 @@ description: >-
   Kubernetes RBAC allows for controls on kinds of resources or those with specific names. But it does not have the type of granularity often required in more complex environments. This policy restricts updates and deletes to any Service resource that contains the label `protected=true` unless by a cluster-admin.
 install: |-
   ```shell
+  kubectl apply -f https://raw.githubusercontent.com/kyverno/policies/main/other-vpol/block-updates-deletes/rbac.yaml
   kubectl apply -f https://raw.githubusercontent.com/kyverno/policies/main/other-vpol/block-updates-deletes/block-updates-deletes.yaml
   ```
 keywords:
@@ -30,5 +31,5 @@ readme: |
 annotations:
   kyverno/category: "Sample"
   kyverno/subject: "RBAC"
-digest: 94c0243d43e1a820dd14a6ec8069133e0d239bcb05876769983a3c7393b90ea3
+digest: 845ee3335fa7f7fb36da7cfd05c13a3289360e365a9a63267f94b28bd70df3e9
 createdAt: "2025-12-10T14:28:58Z"

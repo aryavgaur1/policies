@@ -31,7 +31,7 @@ annotations:
   kyverno/category: "Sample in Vpol"
   kyverno/kubernetesVersion: "1.30"
   kyverno/subject: "Pod"
-digest: 44408d2508b1b8c223ab14faad8fc464e49b045f3d028cc64550d36d81c1e424
 
+digest: 4330b9103e3edf7d78eb22d28cb4ad0dc0314a13846fea10ebf2ff0602da9e39
 
 createdAt: "2025-05-11T17:46:12Z"

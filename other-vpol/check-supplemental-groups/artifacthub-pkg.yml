@@ -1,0 +1,20 @@
+name: check-supplemental-groups-vpol
+version: 1.0.0
+displayName: Check supplementalGroups in ValidatingPolicy
+description: >-
+  Require supplemental group IDs to be in the inclusive ranges 100-200 or 500-600.
+install: |-
+  ```shell
+  kubectl apply -f https://raw.githubusercontent.com/kyverno/policies/main/other-vpol/check-supplemental-groups/check-supplemental-groups.yaml
+  ```
+keywords:
+  - kyverno
+  - ValidatingPolicy
+readme: |
+  Require supplemental group IDs to be in the inclusive ranges 100-200 or 500-600.
+annotations:
+  kyverno/category: "PSP Migration"
+  kyverno/kubernetesVersion: "1.30"
+  kyverno/subject: "Pod"
+createdAt: "2026-12-25T14:20:01Z"
+digest: ebbcfd9f80936f56c8b2c096af4fc43c153b9c288cdac1920089a1ad98f67023

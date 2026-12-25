@@ -30,3 +30,20 @@ spec:
   selector:
     run: busybox
   type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: busybox
+    protected: "true"
+  name: svc03
+  namespace: block-updates-deletes-ns
+spec:
+  ports:
+  - port: 80
+    protocol: TCP
+    targetPort: 80
+  selector:
+    run: busybox
+  type: ClusterIP

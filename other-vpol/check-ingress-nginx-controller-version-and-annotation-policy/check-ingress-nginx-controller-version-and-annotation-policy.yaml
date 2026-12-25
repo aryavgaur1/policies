@@ -24,7 +24,7 @@ spec:
   - name: isPod
     expression: "object.kind == 'Pod'"
   - name: allContainers
-    expression: "variables.isPod ? object.spec.containers + object.spec.?initContainers.orValue([]) + object.spec.?ephemeralContainers.orValue([]) : []"
+    expression: "variables.isPod ? object.spec.containers : []"
   - name: controllerContainers
     expression: "variables.allContainers.filter(c, c.name == 'controller')"
   - name: authTlsAnnotation
@@ -64,8 +64,8 @@ spec:
       !variables.isPod || variables.controllerContainers.all(c,
         (has(exceptions.allowedImages) && c.image in exceptions.allowedImages) ||
         (c.image.startsWith('registry.k8s.io/ingress-nginx/controller:v1.11.') &&
-        !c.image.startsWith('registry.k8s.io/ingress-nginx/controller:v1.11.0') &&
-        !c.image.startsWith('registry.k8s.io/ingress-nginx/controller:v1.11.1') &&
+        c.image != 'registry.k8s.io/ingress-nginx/controller:v1.11.0' &&
+        c.image != 'registry.k8s.io/ingress-nginx/controller:v1.11.1' &&
         !c.image.startsWith('registry.k8s.io/ingress-nginx/controller:v1.10.') &&
         !c.image.startsWith('registry.k8s.io/ingress-nginx/controller:v1.9.') &&
         !c.image.startsWith('registry.k8s.io/ingress-nginx/controller:v1.8.') &&

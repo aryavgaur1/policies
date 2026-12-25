@@ -31,3 +31,21 @@ results:
   - good-pod
   kind: Pod
   result: pass
+- isValidatingPolicy: true
+  policy: check-ingress-nginx-controller-version-and-annotation-policy
+  resources:
+  - controller-v1-11-10
+  kind: Pod
+  result: pass
+- isValidatingPolicy: true
+  policy: check-ingress-nginx-controller-version-and-annotation-policy
+  resources:
+  - controller-v1-11-1
+  kind: Pod
+  result: fail
+- isValidatingPolicy: true
+  policy: check-ingress-nginx-controller-version-and-annotation-policy
+  resources:
+  - controller-v1-11-2
+  kind: Pod
+  result: pass

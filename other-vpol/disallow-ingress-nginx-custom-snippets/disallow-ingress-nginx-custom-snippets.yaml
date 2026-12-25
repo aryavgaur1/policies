@@ -1,0 +1,35 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: disallow-ingress-nginx-custom-snippets
+  annotations:
+    policies.kyverno.io/title: Disallow Ingress NGINX Custom Snippets
+    policies.kyverno.io/category: Security, NGINX Ingress
+    policies.kyverno.io/severity: medium
+    policies.kyverno.io/minversion: 1.19.1
+    kyverno.io/kubernetes-version: "1.30"
+    policies.kyverno.io/subject: ConfigMap, Ingress
+    policies.kyverno.io/description: >-
+      Disable allow-snippet-annotations in ConfigMaps and prevent custom snippet annotations on Ingresses.
+spec:
+  validationActions: [Deny]
+  evaluation:
+    background:
+      enabled: true
+  matchConstraints:
+    resourceRules:
+    - apiGroups: [""]
+      apiVersions: ["v1"]
+      resources: ["configmaps"]
+      operations: ["CREATE", "UPDATE"]
+    - apiGroups: ["networking.k8s.io"]
+      apiVersions: ["v1"]
+      resources: ["ingresses"]
+      operations: ["CREATE", "UPDATE"]
+  validations:
+  - expression: >-
+      request.kind.kind != 'ConfigMap' || object.?data[?'allow-snippet-annotations'].orValue('false') == 'false'
+    message: "ingress-nginx allow-snippet-annotations must be set to false"
+  - expression: >-
+      request.kind.kind != 'Ingress' || !object.metadata.?annotations.orValue({}).exists(annotation, annotation.endsWith('-snippet'))
+    message: "ingress-nginx custom snippets are not allowed"
