@@ -31,4 +31,4 @@ annotations:
   kyverno/category: "Other"
   kyverno/kubernetesVersion: "1.21"
   kyverno/subject: "Pod"
-digest: e42b5ddaa705878c5661214d465c82399b7cda4e2ae083b12882e3174c319104
+digest: b92ad10c6da2524b3726f18f1db7937ddce6bc18806c3ef7fb89ce1be09ac0be

@@ -30,4 +30,4 @@ annotations:
   kyverno/category: "Other"
   kyverno/kubernetesVersion: "1.24"
   kyverno/subject: "Ingress"
-digest: 9ccac791beaece09bea202b3b1006cd231e7fcb9b1db966a56ddae346fbaae1e
+digest: 956676abbbb0d41da727e643cab39650e2ab8d7ce4abf84513609930ddb9a34b
