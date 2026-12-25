@@ -1,0 +1,31 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: disallow-self-provisioner-binding
+  annotations:
+    policies.kyverno.io/title: Protect Self-Provisioner Bindings
+    policies.kyverno.io/category: OpenShift
+    policies.kyverno.io/severity: medium
+    policies.kyverno.io/minversion: 1.19.1
+    kyverno.io/kubernetes-version: "1.30"
+    policies.kyverno.io/subject: ClusterRoleBinding
+    policies.kyverno.io/description: >-
+      Protect the default self-provisioners binding and prevent other bindings from granting the self-provisioner ClusterRole.
+spec:
+  validationActions: [Deny]
+  evaluation:
+    background:
+      enabled: true
+  matchConstraints:
+    resourceRules:
+    - apiGroups: ["rbac.authorization.k8s.io"]
+      apiVersions: ["v1"]
+      resources: ["clusterrolebindings"]
+      operations: ["CREATE", "UPDATE"]
+  validations:
+  - expression: >-
+      request.operation != 'UPDATE' || object.metadata.name != 'self-provisioners'
+    message: "Modifying the self-provisioners ClusterRoleBinding is not allowed."
+  - expression: >-
+      object.metadata.name == 'self-provisioners' || object.roleRef.name != 'self-provisioner'
+    message: "Binding to the self-provisioner ClusterRole is not allowed."

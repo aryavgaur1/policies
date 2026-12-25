@@ -1,0 +1,29 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: disallow-deprecated-apis
+  annotations:
+    policies.kyverno.io/title: Disallow Deprecated OpenShift APIs
+    policies.kyverno.io/category: OpenShift
+    policies.kyverno.io/severity: medium
+    policies.kyverno.io/minversion: 1.19.1
+    kyverno.io/kubernetes-version: "1.30"
+    policies.kyverno.io/subject: Role, RoleBinding, ClusterRole, ClusterRoleBinding
+    policies.kyverno.io/description: >-
+      Reject resources that use the deprecated OpenShift authorization API.
+spec:
+  validationActions: [Deny]
+  evaluation:
+    background:
+      enabled: true
+  matchConstraints:
+    resourceRules:
+    - apiGroups: ["authorization.openshift.io"]
+      apiVersions: ["v1"]
+      resources: ["clusterroles", "clusterrolebindings", "roles", "rolebindings"]
+      operations: ["CREATE", "UPDATE"]
+  validations:
+  - expression: >-
+      false
+    messageExpression: >-
+      object.apiVersion + '/' + object.kind + ' is deprecated.'

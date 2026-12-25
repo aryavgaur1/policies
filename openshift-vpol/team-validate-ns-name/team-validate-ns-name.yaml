@@ -1,0 +1,32 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: team-validate-ns-name
+  annotations:
+    policies.kyverno.io/title: Validate Team Namespace Names
+    policies.kyverno.io/category: OpenShift
+    policies.kyverno.io/severity: medium
+    policies.kyverno.io/minversion: 1.19.1
+    kyverno.io/kubernetes-version: "1.30"
+    policies.kyverno.io/subject: Namespace, ProjectRequest, Project
+    policies.kyverno.io/description: >-
+      Audit names that do not begin with a team name from the requesting user groups.
+spec:
+  validationActions: [Audit]
+  evaluation:
+    background:
+      enabled: false
+  matchConstraints:
+    resourceRules:
+    - apiGroups: [""]
+      apiVersions: ["v1"]
+      resources: ["namespaces"]
+      operations: ["CREATE"]
+    - apiGroups: ["project.openshift.io"]
+      apiVersions: ["v1"]
+      resources: ["projectrequests", "projects"]
+      operations: ["CREATE"]
+  validations:
+  - expression: >-
+      request.userInfo.groups.exists(group, !group.contains(':') && object.metadata.name.startsWith(group + '-'))
+    message: "The name must begin with a team group name followed by a hyphen."

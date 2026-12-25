@@ -1,0 +1,30 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: unique-routes
+  annotations:
+    policies.kyverno.io/title: Require Unique Route Hosts
+    policies.kyverno.io/category: OpenShift
+    policies.kyverno.io/severity: medium
+    policies.kyverno.io/minversion: 1.19.1
+    kyverno.io/kubernetes-version: "1.30"
+    policies.kyverno.io/subject: Route
+    policies.kyverno.io/description: >-
+      Prevent two OpenShift Routes from using the same host across namespaces.
+spec:
+  validationActions: [Deny]
+  evaluation:
+    background:
+      enabled: false
+  matchConstraints:
+    resourceRules:
+    - apiGroups: ["route.openshift.io"]
+      apiVersions: ["v1"]
+      resources: ["routes"]
+      operations: ["CREATE", "UPDATE"]
+  validations:
+  - expression: >-
+      !dyn(resource.List('route.openshift.io/v1', 'routes', '').items).exists(route,
+        route.spec.?host.orValue('') == object.spec.?host.orValue('') &&
+        (route.metadata.name != object.metadata.name || route.metadata.namespace != object.metadata.namespace))
+    message: "The Route host name must be unique."

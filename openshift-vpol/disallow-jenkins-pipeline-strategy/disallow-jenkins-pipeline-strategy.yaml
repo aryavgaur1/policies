@@ -1,0 +1,32 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: disallow-jenkins-pipeline-strategy
+  annotations:
+    policies.kyverno.io/title: Disallow Jenkins Pipeline Builds
+    policies.kyverno.io/category: OpenShift
+    policies.kyverno.io/severity: medium
+    policies.kyverno.io/minversion: 1.19.1
+    kyverno.io/kubernetes-version: "1.30"
+    policies.kyverno.io/subject: BuildConfig
+    policies.kyverno.io/description: >-
+      Prevent OpenShift BuildConfigs from using the Jenkins pipeline strategy.
+spec:
+  validationActions: [Deny]
+  evaluation:
+    background:
+      enabled: true
+  matchConstraints:
+    resourceRules:
+    - apiGroups: [""]
+      apiVersions: ["v1"]
+      resources: ["buildconfigs"]
+      operations: ["CREATE", "UPDATE"]
+    - apiGroups: ["build.openshift.io"]
+      apiVersions: ["v1"]
+      resources: ["buildconfigs"]
+      operations: ["CREATE", "UPDATE"]
+  validations:
+  - expression: >-
+      !object.spec.?strategy.?jenkinsPipelineStrategy.hasValue()
+    message: "Jenkins Pipeline Build Strategy has been deprecated and is not allowed."

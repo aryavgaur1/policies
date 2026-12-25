@@ -1,0 +1,28 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: enforce-etcd-encryption
+  annotations:
+    policies.kyverno.io/title: Require etcd Encryption
+    policies.kyverno.io/category: OpenShift
+    policies.kyverno.io/severity: medium
+    policies.kyverno.io/minversion: 1.19.1
+    kyverno.io/kubernetes-version: "1.30"
+    policies.kyverno.io/subject: APIServer
+    policies.kyverno.io/description: >-
+      Require the OpenShift API server configuration to declare etcd encryption.
+spec:
+  validationActions: [Deny]
+  evaluation:
+    background:
+      enabled: true
+  matchConstraints:
+    resourceRules:
+    - apiGroups: ["config.openshift.io"]
+      apiVersions: ["v1"]
+      resources: ["apiservers"]
+      operations: ["CREATE", "UPDATE"]
+  validations:
+  - expression: >-
+      has(object.spec.encryption)
+    message: "Encryption should be enabled for etcd."
