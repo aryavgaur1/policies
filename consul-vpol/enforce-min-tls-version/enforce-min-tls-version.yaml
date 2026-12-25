@@ -1,0 +1,28 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: enforce-min-tls-version
+  annotations:
+    policies.kyverno.io/title: Enforce Consul Mesh Minimum TLS Version
+    policies.kyverno.io/category: Consul
+    policies.kyverno.io/subject: Mesh
+    policies.kyverno.io/severity: medium
+    policies.kyverno.io/minversion: 1.19.1
+    kyverno.io/kubernetes-version: "1.30"
+    policies.kyverno.io/description: >-
+      Require the incoming TLS minimum on Consul Mesh resources to be explicitly set to TLSv1_2.
+spec:
+  validationActions: [Deny]
+  evaluation:
+    background:
+      enabled: true
+  matchConstraints:
+    resourceRules:
+    - apiGroups: ["consul.hashicorp.com"]
+      apiVersions: ["v1alpha1"]
+      resources: ["meshes"]
+      operations: ["CREATE", "UPDATE"]
+  validations:
+  - expression: >-
+      object.?spec.?tls.?incoming.?tlsMinVersion.orValue('') == 'TLSv1_2'
+    message: "The minimum version of TLS is TLS v1_2"

@@ -1,0 +1,23 @@
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: enforce-min-tls-version
+policies:
+- ../enforce-min-tls-version.yaml
+resources:
+- resource.yaml
+clusterResources:
+- cluster-resource.yaml
+results:
+- isValidatingPolicy: true
+  kind: Mesh
+  policy: enforce-min-tls-version
+  resources:
+  - badmesh
+  result: fail
+- isValidatingPolicy: true
+  kind: Mesh
+  policy: enforce-min-tls-version
+  resources:
+  - goodmesh
+  result: pass

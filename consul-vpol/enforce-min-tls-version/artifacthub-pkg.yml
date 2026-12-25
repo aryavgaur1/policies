@@ -1,0 +1,22 @@
+name: enforce-min-tls-version-vpol
+version: 1.0.0
+displayName: Enforce Consul Mesh Minimum TLS Version
+description: >-
+  Require the incoming TLS minimum on Consul Mesh resources to be explicitly set to TLSv1_2.
+install: |-
+  ```shell
+  kubectl apply -f https://raw.githubusercontent.com/kyverno/policies/main/consul-vpol/enforce-min-tls-version/rbac.yaml
+  kubectl apply -f https://raw.githubusercontent.com/kyverno/policies/main/consul-vpol/enforce-min-tls-version/enforce-min-tls-version.yaml
+  ```
+keywords:
+  - kyverno
+  - Consul
+  - ValidatingPolicy
+readme: |
+  Require the incoming TLS minimum on Consul Mesh resources to be explicitly set to TLSv1_2.
+annotations:
+  kyverno/category: "Consul"
+  kyverno/kubernetesVersion: "1.30"
+  kyverno/subject: "Mesh"
+digest: b77aa985e6cdaf38de8108c2c821acb6e7efe3e165ccd9601f0f47c85f097f59
+createdAt: "2026-12-25T16:39:19Z"
