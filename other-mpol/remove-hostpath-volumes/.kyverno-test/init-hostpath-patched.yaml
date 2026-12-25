@@ -3,6 +3,7 @@ kind: Pod
 metadata:
   name: init-hostpath
 spec:
+  automountServiceAccountToken: false
   schedulingGates:
   - name: kyverno.io/policy-test
   initContainers:
