@@ -52,7 +52,7 @@ spec:
     - script:
         content: |
           set -eu
-          if output=$(kubectl label --as=blocksvcuser --as-group=service-operators -n block-updates-deletes-ns svc svc03 proof=updated --overwrite 2>&1); then
+          if output=$(kubectl label --as=blocksvcuser --as-group=x-cluster-admin -n block-updates-deletes-ns svc svc03 proof=updated --overwrite 2>&1); then
             exit 1
           fi
           printf '%s\n' "$output" | grep -F 'This resource is protected and changes are not allowed.'
